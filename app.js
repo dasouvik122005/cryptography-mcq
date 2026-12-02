@@ -354,7 +354,6 @@ if (typeof document !== "undefined") {
     countPills: document.querySelectorAll("#question-count-pills .pill-choice"),
     timerSelect: document.getElementById("timer-select"),
     shuffleQuestionsToggle: document.getElementById("shuffle-questions-toggle"),
-    shuffleOptionsToggle: document.getElementById("shuffle-options-toggle"),
     startQuizBtn: document.getElementById("start-quiz-btn"),
     startMissedBtn: document.getElementById("start-missed-btn"),
     missedBtnCount: document.getElementById("missed-btn-count"),
@@ -515,7 +514,7 @@ if (typeof document !== "undefined") {
   }
 
   /* ---- Quiz Session Lifecycle ---- */
-  function buildSessionQuestions(sourceQuestions, countChoice, shuffleQuestions, shuffleOptions) {
+  function buildSessionQuestions(sourceQuestions, countChoice, shuffleQuestions) {
     let pool = [...sourceQuestions];
     if (shuffleQuestions) {
       pool = shuffleArray(pool);
@@ -527,40 +526,20 @@ if (typeof document !== "undefined") {
       }
     }
 
-    const letterKeys = ["a", "b", "c", "d", "e", "f"];
-    return pool.map((q) => {
-      if (!shuffleOptions) {
-        return {
-          ...q,
-          options: q.options.map((o) => ({ ...o }))
-        };
-      }
-      const shuffled = shuffleArray(q.options);
-      let newCorrectKey = q.correctKey;
-      const remapped = shuffled.map((opt, idx) => {
-        const newKey = letterKeys[idx] || String(idx + 1);
-        if (opt.key === q.correctKey) {
-          newCorrectKey = newKey;
-        }
-        return { key: newKey, text: opt.text };
-      });
-      return {
-        ...q,
-        options: remapped,
-        correctKey: newCorrectKey
-      };
-    });
+    return pool.map((q) => ({
+      ...q,
+      options: q.options.map((o) => ({ ...o }))
+    }));
   }
 
   function startQuiz(customPool = null) {
     const mode = document.querySelector('input[name="quiz-mode"]:checked').value;
     const countChoice = customPool ? "all" : state.selectedCount;
     const shuffleQuestions = els.shuffleQuestionsToggle.checked;
-    const shuffleOptions = els.shuffleOptionsToggle.checked;
     const perQuestionSec = els.timerSelect.value === "none" ? 0 : parseInt(els.timerSelect.value, 10);
 
     const sourcePool = customPool || state.bank;
-    const questions = buildSessionQuestions(sourcePool, countChoice, shuffleQuestions, shuffleOptions);
+    const questions = buildSessionQuestions(sourcePool, countChoice, shuffleQuestions);
     if (questions.length === 0) return;
 
     const totalTimerSec = perQuestionSec > 0 ? perQuestionSec * questions.length : 0;
