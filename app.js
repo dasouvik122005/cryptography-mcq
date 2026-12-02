@@ -498,7 +498,7 @@ if (typeof document !== "undefined") {
       const result = parseMcqData(text);
 
       if (result.questions.length > 0) {
-        const label = result.title ? `${result.title} (mcq.json)` : "mcq.json";
+        const label = result.title || "mcq.json";
         setQuestionBank(result.questions, label, buildLoadNotice(result, label));
         return;
       }
@@ -1085,6 +1085,34 @@ if (typeof document !== "undefined") {
         renderReviewList();
       });
     });
+
+    // Touch swipe left/right between questions on mobile
+    const questionCardEl = document.querySelector(".question-card");
+    if (questionCardEl) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      questionCardEl.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      questionCardEl.addEventListener(
+        "touchend",
+        (e) => {
+          if (!state.session || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 65 && Math.abs(dy) < 40) {
+            navigateQuestion(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+    }
 
     // Keyboard shortcuts during quiz
     document.addEventListener("keydown", (e) => {

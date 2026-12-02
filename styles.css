@@ -52,6 +52,7 @@ html[data-theme="light"] {
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -487,6 +488,7 @@ html[data-theme="light"] .topbar {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 4px;
+  flex-wrap: wrap;
 }
 
 .mode-name { font-weight: 700; font-size: 0.96rem; }
@@ -529,6 +531,7 @@ html[data-theme="light"] .topbar {
   font-family: inherit;
   font-size: 0.86rem;
   font-weight: 650;
+  min-height: 40px;
   padding: 8px 6px;
   border-radius: 8px;
   cursor: pointer;
@@ -738,6 +741,7 @@ kbd {
 
 .question-card {
   padding: 26px;
+  min-width: 0;
 }
 
 .question-eyebrow {
@@ -790,10 +794,16 @@ kbd {
   transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
 }
 
-.option-btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: var(--bg-hover);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.option-btn:active:not(:disabled) {
+  transform: scale(0.99);
 }
 
 .option-btn:disabled {
@@ -1186,35 +1196,53 @@ kbd {
 
 @media (max-width: 600px) {
   .app-shell {
-    padding: 12px 12px calc(32px + env(safe-area-inset-bottom));
+    padding: 10px 10px calc(28px + env(safe-area-inset-bottom));
   }
 
   .topbar {
     padding: 10px 12px;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand-title {
+    font-size: 0.98rem;
+  }
+
+  .brand-subtitle {
+    display: none;
   }
 
   .topbar-actions {
-    width: 100%;
-    justify-content: space-between;
+    gap: 8px;
+    margin-left: auto;
   }
 
   .status-pill {
-    flex: 1;
-    min-width: 0;
-    justify-content: center;
-    font-size: 0.77rem;
-    padding: 6px 10px;
+    max-width: 155px;
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+
+  #bank-status-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .card {
-    padding: 16px;
+    padding: 15px;
     border-radius: 14px;
   }
 
   .hero-header h2 {
-    font-size: 1.24rem;
+    font-size: 1.2rem;
   }
 
   .stat-chips {
@@ -1230,11 +1258,16 @@ kbd {
   }
 
   .mini-stat-value {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
   }
 
   .input {
     font-size: 16px;
+    min-height: 44px;
+  }
+
+  .toggle-item {
+    min-height: 48px;
   }
 
   .shortcut-hints {
@@ -1248,12 +1281,16 @@ kbd {
 
   .setup-cta-group .btn {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
+  }
+
+  #quiz-view {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
   }
 
   .quiz-topbar {
-    padding: 12px 14px;
-    gap: 12px;
+    padding: 12px 13px;
+    gap: 10px;
     margin-bottom: 12px;
   }
 
@@ -1265,55 +1302,89 @@ kbd {
   .quiz-live-stats {
     width: 100%;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
 
   .live-chip {
     padding: 5px 9px;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
   }
 
   .question-card {
-    padding: 16px;
+    padding: 15px;
   }
 
   .question-text {
-    font-size: 1.06rem;
+    font-size: 1.04rem;
+    line-height: 1.48;
     margin-bottom: 16px;
   }
 
-  .option-btn {
-    padding: 12px;
+  .options-list {
     gap: 10px;
-    font-size: 0.93rem;
+  }
+
+  .option-btn {
+    min-height: 52px;
+    padding: 12px;
+    gap: 11px;
+    font-size: 0.94rem;
+  }
+
+  .option-key {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
   }
 
   .option-state-tag {
     font-size: 0.7rem;
+    padding: 2px 7px;
   }
 
+  /* Thumb-friendly fixed bottom navigation bar during active quiz */
   .question-nav-footer {
-    margin-top: 18px;
-    padding-top: 14px;
-    flex-wrap: wrap;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    margin-top: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(19, 27, 43, 0.92);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+    flex-wrap: nowrap;
     gap: 8px;
   }
 
+  html[data-theme="light"] .question-nav-footer {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+  }
+
   .question-nav-footer > .btn {
-    min-height: 44px;
-    flex: 1 1 120px;
+    min-height: 46px;
+    flex: 0.9 1 0;
+    padding: 10px 10px;
+    font-size: 0.86rem;
   }
 
   .nav-right-actions {
-    flex: 1.4 1 180px;
+    flex: 1.4 1 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
   }
 
   .nav-right-actions .btn {
-    min-height: 44px;
-    flex: 1 1 120px;
+    min-height: 46px;
+    flex: 1 1 0;
+    padding: 10px 10px;
+    font-size: 0.86rem;
+    white-space: nowrap;
   }
 
   .results-hero {
@@ -1339,7 +1410,19 @@ kbd {
 
   .results-actions .btn {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .filter-tab {
+    min-height: 40px;
+    text-align: center;
   }
 
   .review-item {
