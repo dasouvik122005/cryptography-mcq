@@ -1,0 +1,2061 @@
+{
+  "title": "Cryptography MCQs",
+  "total_questions": 147,
+  "questions": [
+    {
+      "id": 1,
+      "question": "___ is the process of communicating confidential information in an unreadable format between legitimate users?",
+      "options": {
+        "a": "Cryptography",
+        "b": "Symmetricity",
+        "c": "Asymmetricity",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Cryptography"
+      }
+    },
+    {
+      "id": 2,
+      "question": "Which are the ends does cryptography process takes place?",
+      "options": {
+        "a": "Transmitter",
+        "b": "Receiver",
+        "c": "Channel",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 3,
+      "question": "Cryptography intercepts ____ type of data accessibility?",
+      "options": {
+        "a": "Authorized",
+        "b": "Unauthorized",
+        "c": "Legitimate",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Unauthorized"
+      }
+    },
+    {
+      "id": 4,
+      "question": "Which of the following is the meaning of crypt?",
+      "options": {
+        "a": "Hidden",
+        "b": "Writing",
+        "c": "Copied",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Hidden"
+      }
+    },
+    {
+      "id": 5,
+      "question": "Which of the following subjective involves in cryptography?",
+      "options": {
+        "a": "Mathematics",
+        "b": "Physics",
+        "c": "Chemistry",
+        "d": "Biology"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Mathematics"
+      }
+    },
+    {
+      "id": 6,
+      "question": "Which of the following are the applications of cryptography?",
+      "options": {
+        "a": "Digital signature",
+        "b": "Authentication",
+        "c": "Key generation",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 7,
+      "question": "Which of the following principle of cryptography explains transmitted data in air must be read by the authentic user?",
+      "options": {
+        "a": "Privacy",
+        "b": "Reliability",
+        "c": "Non-repudiation",
+        "d": "Authentication"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Privacy"
+      }
+    },
+    {
+      "id": 8,
+      "question": "Which of the following principle of cryptography explains transmitted data in cannot be modified?",
+      "options": {
+        "a": "Privacy",
+        "b": "Reliability",
+        "c": "Non-repudiation",
+        "d": "Authentication"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Reliability"
+      }
+    },
+    {
+      "id": 9,
+      "question": "Which of the following principle of cryptography explains transmitted data in cannot be denied from being accepted the message received?",
+      "options": {
+        "a": "Privacy",
+        "b": "Reliability",
+        "c": "Non-repudiation",
+        "d": "Authentication"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Non-repudiation"
+      }
+    },
+    {
+      "id": 10,
+      "question": "Which of the following stage of cryptography are the readable non-encrypted data?",
+      "options": {
+        "a": "Plain Text",
+        "b": "Encryption",
+        "c": "Cipher text",
+        "d": "Decryption"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Plain Text"
+      }
+    },
+    {
+      "id": 11,
+      "question": "Which of the following stage of cryptography are the non readable encrypted data?",
+      "options": {
+        "a": "Plain Text",
+        "b": "Encryption",
+        "c": "Cipher text",
+        "d": "Both b and c"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Cipher text"
+      }
+    },
+    {
+      "id": 12,
+      "question": "At which end encryption is performed?",
+      "options": {
+        "a": "Transmitter",
+        "b": "Receiver",
+        "c": "Channel",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Transmitter"
+      }
+    },
+    {
+      "id": 13,
+      "question": "At which end decryption is performed?",
+      "options": {
+        "a": "Transmitter",
+        "b": "Receiver",
+        "c": "Channel",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Receiver"
+      }
+    },
+    {
+      "id": 14,
+      "question": "In how many ways does information in cryptography is encrypted?",
+      "options": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "5"
+      },
+      "answer": {
+        "option": "b",
+        "text": "3"
+      }
+    },
+    {
+      "id": 15,
+      "question": "Which of the following are hash functions?",
+      "options": {
+        "a": "MD5",
+        "b": "Whirlpool",
+        "c": "SHA",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 16,
+      "question": "Which of the following are symmetric based algorithims?",
+      "options": {
+        "a": "Block",
+        "b": "Block cipher",
+        "c": "Blowfish",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 17,
+      "question": "Which of the following is the other name of symmentric key cryptography?",
+      "options": {
+        "a": "Private key",
+        "b": "Secret key",
+        "c": "Ideal key",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 18,
+      "question": "Which of the following are the tools used in cryptography?",
+      "options": {
+        "a": "Secure token",
+        "b": "JCA",
+        "c": "SignTool.exe",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 19,
+      "question": "Which of the following tool of cryptography verifies a user?",
+      "options": {
+        "a": "Secure token",
+        "b": "JCA",
+        "c": "SignTool.exe",
+        "d": "CertMgr.exe"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Secure token"
+      }
+    },
+    {
+      "id": 20,
+      "question": "Which of the following protocol is used in security token crypto tool?",
+      "options": {
+        "a": "TTL",
+        "b": "HTTP",
+        "c": "HTTPS",
+        "d": "SSL"
+      },
+      "answer": {
+        "option": "d",
+        "text": "SSL"
+      }
+    },
+    {
+      "id": 21,
+      "question": "Security Token is ____ type of authentication?",
+      "options": {
+        "a": "Static",
+        "b": "Dynamic",
+        "c": "Zero",
+        "d": "Both b and c"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Dynamic"
+      }
+    },
+    {
+      "id": 22,
+      "question": "A token provides ____ for HTTP protocol?",
+      "options": {
+        "a": "Stateful",
+        "b": "Stateless",
+        "c": "Zero",
+        "d": "Infinite"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Stateless"
+      }
+    },
+    {
+      "id": 23,
+      "question": "Which of the following tool of cryptography provides access to legitimate user in encryption process?",
+      "options": {
+        "a": "Secure token",
+        "b": "JCA",
+        "c": "SignTool.exe",
+        "d": "CertMgr.exe"
+      },
+      "answer": {
+        "option": "b",
+        "text": "JCA"
+      }
+    },
+    {
+      "id": 24,
+      "question": "JCA tool has ______ prior to implementation?",
+      "options": {
+        "a": "Pre-defined activities",
+        "b": "Post-defined activities",
+        "c": "Arbitary constant",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Pre-defined activities"
+      }
+    },
+    {
+      "id": 25,
+      "question": "Which of the following cryptography tool assist in digital-identity of Microsoft files?",
+      "options": {
+        "a": "Secure token",
+        "b": "JCA",
+        "c": "SignTool.exe",
+        "d": "CertMgr.exe"
+      },
+      "answer": {
+        "option": "c",
+        "text": "SignTool.exe"
+      }
+    },
+    {
+      "id": 26,
+      "question": "Which of the following are the features of SignTool.exe crypto-tool?",
+      "options": {
+        "a": "Signature",
+        "b": "Time stamp",
+        "c": "Augment reliability",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 27,
+      "question": "Which of the following are encrypted in Docker?",
+      "options": {
+        "a": "Information",
+        "b": "Files",
+        "c": "Message",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 28,
+      "question": "Docker has ___ model server?",
+      "options": {
+        "a": "Shared",
+        "b": "Dedicated",
+        "c": "Private",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Shared"
+      }
+    },
+    {
+      "id": 29,
+      "question": "Which of the following tool assist in handling certificates?",
+      "options": {
+        "a": "Secure token",
+        "b": "JCA",
+        "c": "SignTool.exe",
+        "d": "CertMgr.exe"
+      },
+      "answer": {
+        "option": "d",
+        "text": "CertMgr.exe"
+      }
+    },
+    {
+      "id": 30,
+      "question": "Which of the following are the cryptographic algorithms?",
+      "options": {
+        "a": "Triple DES",
+        "b": "Blowfish",
+        "c": "RSA",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 31,
+      "question": "How many keys does Triple DES operates with?",
+      "options": {
+        "a": "2",
+        "b": "3",
+        "c": "4",
+        "d": "5"
+      },
+      "answer": {
+        "option": "b",
+        "text": "3"
+      }
+    },
+    {
+      "id": 32,
+      "question": "What is the key bits value of Triple DES?",
+      "options": {
+        "a": "112",
+        "b": "116",
+        "c": "118",
+        "d": "121"
+      },
+      "answer": {
+        "option": "a",
+        "text": "112"
+      }
+    },
+    {
+      "id": 33,
+      "question": "Which of the following is the structure of DES?",
+      "options": {
+        "a": "Feistel network",
+        "b": "Luby rackoff block cipher",
+        "c": "Assymentric cipher",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Feistel network"
+      }
+    },
+    {
+      "id": 34,
+      "question": "Which of the following algorithm has overcome triple DES?",
+      "options": {
+        "a": "AES",
+        "b": "Blow fish",
+        "c": "DSA",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "AES"
+      }
+    },
+    {
+      "id": 35,
+      "question": "How much times faster does AES algo is compared to DES?",
+      "options": {
+        "a": "2",
+        "b": "3",
+        "c": "5",
+        "d": "6"
+      },
+      "answer": {
+        "option": "d",
+        "text": "6"
+      }
+    },
+    {
+      "id": 36,
+      "question": "An AES algo has _____ type pf block cipher?",
+      "options": {
+        "a": "Symmetric",
+        "b": "Asymmetric",
+        "c": "Zero",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Symmetric"
+      }
+    },
+    {
+      "id": 37,
+      "question": "Which of the following is the bit size of AES?",
+      "options": {
+        "a": "128",
+        "b": "192",
+        "c": "256",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 38,
+      "question": "128 bits plain text form of AES has __ bytes?",
+      "options": {
+        "a": "12",
+        "b": "14",
+        "c": "16",
+        "d": "18"
+      },
+      "answer": {
+        "option": "c",
+        "text": "16"
+      }
+    },
+    {
+      "id": 39,
+      "question": "On which of the following term does AES performs computation?",
+      "options": {
+        "a": "Bytes",
+        "b": "Bits",
+        "c": "Blocks",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Bytes"
+      }
+    },
+    {
+      "id": 40,
+      "question": "How many rows of matrix does AES processes?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "6",
+        "d": "8"
+      },
+      "answer": {
+        "option": "b",
+        "text": "4"
+      }
+    },
+    {
+      "id": 41,
+      "question": "How many columns of matrix does AES processes?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "6",
+        "d": "8"
+      },
+      "answer": {
+        "option": "b",
+        "text": "4"
+      }
+    },
+    {
+      "id": 42,
+      "question": "How many rounds does 128 bits in AES requires?",
+      "options": {
+        "a": "10",
+        "b": "20",
+        "c": "30",
+        "d": "40"
+      },
+      "answer": {
+        "option": "a",
+        "text": "10"
+      }
+    },
+    {
+      "id": 43,
+      "question": "How many rounds does 192 bits in AES requires?",
+      "options": {
+        "a": "10",
+        "b": "12",
+        "c": "14",
+        "d": "16"
+      },
+      "answer": {
+        "option": "b",
+        "text": "12"
+      }
+    },
+    {
+      "id": 44,
+      "question": "How many rounds does 256 bits in AES requires?",
+      "options": {
+        "a": "10",
+        "b": "12",
+        "c": "14",
+        "d": "16"
+      },
+      "answer": {
+        "option": "c",
+        "text": "14"
+      }
+    },
+    {
+      "id": 45,
+      "question": "Which of the following is the first step of AES?",
+      "options": {
+        "a": "Sub Bytes",
+        "b": "Shift rows",
+        "c": "Mix columns",
+        "d": "Add round keys"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Sub Bytes"
+      }
+    },
+    {
+      "id": 46,
+      "question": "Which of the following is the second step of AES?",
+      "options": {
+        "a": "Sub Bytes",
+        "b": "Shift rows",
+        "c": "Mix columns",
+        "d": "Add round keys"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Shift rows"
+      }
+    },
+    {
+      "id": 47,
+      "question": "Which of the following is the third step of AES?",
+      "options": {
+        "a": "Sub Bytes",
+        "b": "Shift rows",
+        "c": "Mix columns",
+        "d": "Add round keys"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Mix columns"
+      }
+    },
+    {
+      "id": 48,
+      "question": "Which of the following is the fourth step of AES?",
+      "options": {
+        "a": "Sub Bytes",
+        "b": "Shift rows",
+        "c": "Mix columns",
+        "d": "Add round keys"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Add round keys"
+      }
+    },
+    {
+      "id": 49,
+      "question": "In shift row first step of AES, how much position is shifted?",
+      "options": {
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "d": "3"
+      },
+      "answer": {
+        "option": "a",
+        "text": "0"
+      }
+    },
+    {
+      "id": 50,
+      "question": "In shift row second step of AES, how much position is shifted?",
+      "options": {
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "d": "3"
+      },
+      "answer": {
+        "option": "b",
+        "text": "1"
+      }
+    },
+    {
+      "id": 51,
+      "question": "Which of the following step in AES is ignored at n^th stage?",
+      "options": {
+        "a": "Sub Bytes",
+        "b": "Shift rows",
+        "c": "Mix columns",
+        "d": "Add round keys"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Mix columns"
+      }
+    },
+    {
+      "id": 52,
+      "question": "Which of the following are asymmetric crypto algo?",
+      "options": {
+        "a": "RSA",
+        "b": "ECC",
+        "c": "DSA",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 53,
+      "question": "___ is defined as a pair of algo which performs both encryption and decryption?",
+      "options": {
+        "a": "Cipher",
+        "b": "Plain text",
+        "c": "Unencrypted text",
+        "d": "Both b and c"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Cipher"
+      }
+    },
+    {
+      "id": 54,
+      "question": "Which of the following term defines the string of char that assist during encryption and decryption of confidential message?",
+      "options": {
+        "a": "Cipher",
+        "b": "Plain text",
+        "c": "Key",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Key"
+      }
+    },
+    {
+      "id": 55,
+      "question": "Which of the following are the components of crypto system?",
+      "options": {
+        "a": "Plain text",
+        "b": "Cipher text",
+        "c": "Keys",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 56,
+      "question": "Which of the following is an encryption key of assymetric system?",
+      "options": {
+        "a": "Public",
+        "b": "Private",
+        "c": "Both a and b",
+        "d": "Zero key"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Public"
+      }
+    },
+    {
+      "id": 57,
+      "question": "Which of the following is an decryption key of assymetric system?",
+      "options": {
+        "a": "Public",
+        "b": "Private",
+        "c": "Both a and b",
+        "d": "Zero key"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Private"
+      }
+    },
+    {
+      "id": 58,
+      "question": "Symmetric key ciphers are deployed using?",
+      "options": {
+        "a": "Stream cipher",
+        "b": "Block cipher",
+        "c": "Bit cipher",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 59,
+      "question": "Which of the following are the applications of DES algo?",
+      "options": {
+        "a": "ATM based encryption",
+        "b": "E-mail",
+        "c": "Remote access",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 60,
+      "question": "Which of the following algorithm is also used in IoT based applications?",
+      "options": {
+        "a": "AES",
+        "b": "PRESENT",
+        "c": "SPECK",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 61,
+      "question": "Abbreviate MAC?",
+      "options": {
+        "a": "Message Authentication Code",
+        "b": "Message Auth Code",
+        "c": "More Auth Code",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 62,
+      "question": "MAC defences ____ properties of a message?",
+      "options": {
+        "a": "Integrity",
+        "b": "Authenticity",
+        "c": "Confidentiality",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 63,
+      "question": "Message digest also represented as?",
+      "options": {
+        "a": "MIC",
+        "b": "MAC",
+        "c": "MMC",
+        "d": "MNM"
+      },
+      "answer": {
+        "option": "a",
+        "text": "MIC"
+      }
+    },
+    {
+      "id": 64,
+      "question": "Which of the following terms does RFC 4949 suggests?",
+      "options": {
+        "a": "MIC",
+        "b": "Check sum",
+        "c": "Error detection code",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 65,
+      "question": "Which of the following is the function of check sum?",
+      "options": {
+        "a": "Detect errors",
+        "b": "Block errors",
+        "c": "Add noise",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Detect errors"
+      }
+    },
+    {
+      "id": 66,
+      "question": "Which of the following data security principle does checksum verifies?",
+      "options": {
+        "a": "Data integrity",
+        "b": "Data authenticity",
+        "c": "Data confidentiality",
+        "d": "Data repudentiality"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Data integrity"
+      }
+    },
+    {
+      "id": 67,
+      "question": "____ are the functions of checksum?",
+      "options": {
+        "a": "Hash functions",
+        "b": "Fingerprints",
+        "c": "Randomization functions",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 68,
+      "question": "____ is the special type of cases of checksums?",
+      "options": {
+        "a": "Parity bits",
+        "b": "Check digits",
+        "c": "Security digits",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 69,
+      "question": "Which of the following are applications of error correcting coding algorithm?",
+      "options": {
+        "a": "Telecommunication",
+        "b": "Computing",
+        "c": "Coding theory",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 70,
+      "question": "In which of the following areas does Forward Error Correction is used?",
+      "options": {
+        "a": "Telecommunication",
+        "b": "Information Theory",
+        "c": "Code theory",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 71,
+      "question": "Forward Error Correction is also called?",
+      "options": {
+        "a": "Channel coding",
+        "b": "Error coding",
+        "c": "Correlation",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Channel coding"
+      }
+    },
+    {
+      "id": 72,
+      "question": "FEC type data detects __ quantity of errors within a message?",
+      "options": {
+        "a": "Maximum",
+        "b": "Minimum",
+        "c": "Zero",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Maximum"
+      }
+    },
+    {
+      "id": 73,
+      "question": "FEC is deployed in ____ devices for data recovery?",
+      "options": {
+        "a": "Magnetic",
+        "b": "Modems",
+        "c": "ECC memory",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 74,
+      "question": "Which of the following crypto algo exchanges keys over public channel securely?",
+      "options": {
+        "a": "Diffie-Hellman",
+        "b": "RSA",
+        "c": "AES",
+        "d": "Advanced AES"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Diffie-Hellman"
+      }
+    },
+    {
+      "id": 75,
+      "question": "In which of the following networking layer does Diffie-Hellman key provides forward secrecy?",
+      "options": {
+        "a": "Application type layer",
+        "b": "Transport type layer",
+        "c": "Session type layer",
+        "d": "Basic type layer"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Transport type layer"
+      }
+    },
+    {
+      "id": 76,
+      "question": "Which of the following are the TLS layers?",
+      "options": {
+        "a": "Record",
+        "b": "Handshake protocol",
+        "c": "Termination",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 77,
+      "question": "Which of the following are the applications of TLS?",
+      "options": {
+        "a": "Email",
+        "b": "Instant Messaging",
+        "c": "VoIP",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 78,
+      "question": "TLS supports ___ properties of data security?",
+      "options": {
+        "a": "Confidentiality",
+        "b": "Integrity",
+        "c": "Authenticity",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 79,
+      "question": "In which of the following networking layer does TLS operates?",
+      "options": {
+        "a": "Application type layer",
+        "b": "Transport type layer",
+        "c": "Session type layer",
+        "d": "Presentation type layer"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Transport type layer"
+      }
+    },
+    {
+      "id": 80,
+      "question": "Which of the following attacks are averted via TLS?",
+      "options": {
+        "a": "Eavesdropping",
+        "b": "Tampering",
+        "c": "Social engineering",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 81,
+      "question": "RSA algo is ____ type of key cryptosystem?",
+      "options": {
+        "a": "Private",
+        "b": "Public",
+        "c": "Ideal",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Public"
+      }
+    },
+    {
+      "id": 82,
+      "question": "How many rounds does RSA algo performs?",
+      "options": {
+        "a": "1",
+        "b": "10",
+        "c": "12",
+        "d": "20"
+      },
+      "answer": {
+        "option": "a",
+        "text": "1"
+      }
+    },
+    {
+      "id": 83,
+      "question": "Which of the following is the first step of RSA algo key generation?",
+      "options": {
+        "a": "Select large 2 prime numbers",
+        "b": "Computation of n=pq",
+        "c": "Compute lamda(n)",
+        "d": "gcd (e,lamda(n))"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Select large 2 prime numbers"
+      }
+    },
+    {
+      "id": 84,
+      "question": "Which of the following is the second step of RSA algo key generation?",
+      "options": {
+        "a": "Select large 2 prime numbers",
+        "b": "Computation of n=pq",
+        "c": "Compute lamda(n)",
+        "d": "gcd (e,lamda(n))"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Computation of n=pq"
+      }
+    },
+    {
+      "id": 85,
+      "question": "Which of the following is the third step of RSA algo key generation?",
+      "options": {
+        "a": "Select large 2 prime numbers",
+        "b": "Computation of n=pq",
+        "c": "Compute lamda(n)",
+        "d": "gcd (e,lamda(n))"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Compute lamda(n)"
+      }
+    },
+    {
+      "id": 86,
+      "question": "Which of the following is the fourth step of RSA algo key generation?",
+      "options": {
+        "a": "Select large 2 prime numbers",
+        "b": "Computation of n=pq",
+        "c": "Compute lamda(n)",
+        "d": "gcd (e,lamda(n))"
+      },
+      "answer": {
+        "option": "d",
+        "text": "gcd (e,lamda(n))"
+      }
+    },
+    {
+      "id": 87,
+      "question": "Which of the following is the fifth step of RSA algo key generation?",
+      "options": {
+        "a": "Select large 2 prime numbers",
+        "b": "Computation of n=pq",
+        "c": "Compute lamda(n)",
+        "d": "Finding d= e ^-1 [mod lamda(n)]"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Finding d= e ^-1 [mod lamda(n)]"
+      }
+    },
+    {
+      "id": 88,
+      "question": "Which of the following are modern type of ciphers?",
+      "options": {
+        "a": "Private key",
+        "b": "Public key",
+        "c": "Transposition cipher",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 89,
+      "question": "In which of the following type of crypto similar keys are used for encryption and decryption?",
+      "options": {
+        "a": "Symmetric key",
+        "b": "Asymmetric key",
+        "c": "Public key",
+        "d": "Both b and c"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Symmetric key"
+      }
+    },
+    {
+      "id": 90,
+      "question": "In which of the following type of crypto different keys are used for encryption and decryption?",
+      "options": {
+        "a": "Symmetric key",
+        "b": "Asymmetric key",
+        "c": "Public key",
+        "d": "Both b and c"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both b and c"
+      }
+    },
+    {
+      "id": 91,
+      "question": "Block type cipher operates on ____ length of groups?",
+      "options": {
+        "a": "Fixed",
+        "b": "Constant",
+        "c": "Zero",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "a",
+        "text": "Fixed"
+      }
+    },
+    {
+      "id": 92,
+      "question": "Which of the following are the types of ECC codes?",
+      "options": {
+        "a": "Block codes",
+        "b": "Convolution codes",
+        "c": "RS codes",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 93,
+      "question": "Soft decision algorithm ____ the digital based data?",
+      "options": {
+        "a": "Modulates",
+        "b": "Demodulates",
+        "c": "Truncates",
+        "d": "Both b and c"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Demodulates"
+      }
+    },
+    {
+      "id": 94,
+      "question": "Which of the following factors of bit error rate affects the signal?",
+      "options": {
+        "a": "Interference",
+        "b": "Distortion",
+        "c": "Attenuation",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 95,
+      "question": "Which of the following are the simple channel modes used for information based theory?",
+      "options": {
+        "a": "Binary symmetric channel",
+        "b": "AWGN channel",
+        "c": "Binary asymmetric channel",
+        "d": "Both a and b"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Both a and b"
+      }
+    },
+    {
+      "id": 96,
+      "question": "Which of the following are the components of BERT?",
+      "options": {
+        "a": "Pattern generator",
+        "b": "Error detector",
+        "c": "Clock signal based generator",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 97,
+      "question": "Which of the following component of BERT synchronises pattern generator and error detector?",
+      "options": {
+        "a": "Pattern generator",
+        "b": "Error detector",
+        "c": "Clock signal based generator",
+        "d": "Analyser"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Clock signal based generator"
+      }
+    },
+    {
+      "id": 98,
+      "question": "Which of the following are the type of digital patterns generators?",
+      "options": {
+        "a": "Stand alone units",
+        "b": "Add on hardware modules",
+        "c": "Logic analysers",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 99,
+      "question": "Which of the following are the bit patterns generated by digital pattern generators?",
+      "options": {
+        "a": "8",
+        "b": "16",
+        "c": "32",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 100,
+      "question": "Which of the following are the voltage standards?",
+      "options": {
+        "a": "TTL",
+        "b": "LVTTL",
+        "c": "LVDS",
+        "d": "All the above"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All the above"
+      }
+    },
+    {
+      "id": 101,
+      "question": "Divide (HAPPY)26 by (SAD)26. We get quotient –",
+      "options": {
+        "a": "KD",
+        "b": "LD",
+        "c": "JC",
+        "d": "MC"
+      },
+      "answer": {
+        "option": "a",
+        "text": "KD"
+      }
+    },
+    {
+      "id": 102,
+      "question": "Dividing (11001001) by (100111) gives remainder –",
+      "options": {
+        "a": "11",
+        "b": "111",
+        "c": "101",
+        "d": "110"
+      },
+      "answer": {
+        "option": "d",
+        "text": "110"
+      }
+    },
+    {
+      "id": 103,
+      "question": "pi in terms of base 26 is",
+      "options": {
+        "a": "C.DRS",
+        "b": "D.SQR",
+        "c": "D.DRS",
+        "d": "D.DSS"
+      },
+      "answer": {
+        "option": "c",
+        "text": "D.DRS"
+      }
+    },
+    {
+      "id": 104,
+      "question": "The time required to convert a k-bit integer to its representation in the base 10 in terms of big-O notation is",
+      "options": {
+        "a": "O(log2 n)",
+        "b": "O(log n)",
+        "c": "O(log2 2n)",
+        "d": "O(2log n)"
+      },
+      "answer": {
+        "option": "a",
+        "text": "O(log2 n)"
+      }
+    },
+    {
+      "id": 105,
+      "question": "In base 26, multiplication of YES by NO gives –",
+      "options": {
+        "a": "THWOE",
+        "b": "MPAHT",
+        "c": "MPJNS",
+        "d": "THWAE"
+      },
+      "answer": {
+        "option": "c",
+        "text": "MPJNS"
+      }
+    },
+    {
+      "id": 106,
+      "question": "Division of (131B6C3) base 16 by (lA2F) base 16 yeilds –",
+      "options": {
+        "a": "1AD",
+        "b": "DAD",
+        "c": "BAD",
+        "d": "9AD"
+      },
+      "answer": {
+        "option": "c",
+        "text": "BAD"
+      }
+    },
+    {
+      "id": 107,
+      "question": "An encryption scheme is unconditionally secure if the ciphertext generated does not contain enough information to determine uniquely the corresponding plaintext, no matter how much cipher text is available.",
+      "options": {
+        "a": "True",
+        "b": "False"
+      },
+      "answer": {
+        "option": "a",
+        "text": "True"
+      }
+    },
+    {
+      "id": 108,
+      "question": "The estimated computations required to crack a password of 6 characters from the 26 letter alphabet is-",
+      "options": {
+        "a": "308915776",
+        "b": "11881376",
+        "c": "456976",
+        "d": "8031810176"
+      },
+      "answer": {
+        "option": "a",
+        "text": "308915776"
+      }
+    },
+    {
+      "id": 109,
+      "question": "Reduce the following big-O notations: O[ ax7 + 3 x3 + sin(x)] =",
+      "options": {
+        "a": "O[ax7].",
+        "b": "O[sin(x)].",
+        "c": "O[x7].",
+        "d": "O[x7 + x3]."
+      },
+      "answer": {
+        "option": "c",
+        "text": "O[x7]."
+      }
+    },
+    {
+      "id": 110,
+      "question": "Reduce the following big-O natations: O[ en + an10] =",
+      "options": {
+        "a": "O[ an10 ].",
+        "b": "O[ n10 ].",
+        "c": "O[ en ].",
+        "d": "O[ en + n10 ]."
+      },
+      "answer": {
+        "option": "c",
+        "text": "O[ en ]."
+      }
+    },
+    {
+      "id": 111,
+      "question": "Reduce the following big-O natations: O [ n! + n50 ] =",
+      "options": {
+        "a": "O [ n! + n50 ].",
+        "b": "O [ n! ].",
+        "c": "O [ n50].",
+        "d": "None of the Mentioned"
+      },
+      "answer": {
+        "option": "b",
+        "text": "O [ n! ]."
+      }
+    },
+    {
+      "id": 112,
+      "question": "Use Caesar’s Cipher to decipher the following HQFUBSWHG WHAW",
+      "options": {
+        "a": "ABANDONED LOCK",
+        "b": "ENCRYPTED TEXT",
+        "c": "ABANDONED TEXT",
+        "d": "ENCRYPTED LOCK"
+      },
+      "answer": {
+        "option": "b",
+        "text": "ENCRYPTED TEXT"
+      }
+    },
+    {
+      "id": 113,
+      "question": "Caesar Cipher is an example of",
+      "options": {
+        "a": "Poly-alphabetic Cipher",
+        "b": "Mono-alphabetic Cipher",
+        "c": "Multi-alphabetic Cipher",
+        "d": "Bi-alphabetic Cipher"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Mono-alphabetic Cipher"
+      }
+    },
+    {
+      "id": 114,
+      "question": "Monoalphabetic ciphers are stronger than Polyalphabetic ciphers because frequency analysis is tougher on the former.",
+      "options": {
+        "a": "True",
+        "b": "False"
+      },
+      "answer": {
+        "option": "b",
+        "text": "False"
+      }
+    },
+    {
+      "id": 115,
+      "question": "Which are the most frequently found letters in the English language ?",
+      "options": {
+        "a": "e,a",
+        "b": "e,o",
+        "c": "e,t",
+        "d": "e,i"
+      },
+      "answer": {
+        "option": "c",
+        "text": "e,t"
+      }
+    },
+    {
+      "id": 116,
+      "question": "Choose from among the following cipher systems, from best to the worst, with respect to ease of decryption using frequency analysis.",
+      "options": {
+        "a": "Random Polyalphabetic, Plaintext, Playfair",
+        "b": "Random Polyalphabetic, Playfair, Vignere",
+        "c": "Random Polyalphabetic, Vignere, Playfair, Plaintext",
+        "d": "Random Polyalphabetic, Plaintext, Beaufort, Playfair"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Random Polyalphabetic, Vignere, Playfair, Plaintext"
+      }
+    },
+    {
+      "id": 117,
+      "question": "On Encrypting “the pepsi is in the refrigerator” using railfence Cipher System using the keyword “HUMOR” we get cipher text-",
+      "options": {
+        "a": "abqdnwewuwjphfvrrtrfznsdokvl",
+        "b": "abqdvmwuwjphfvvyyrfznydokvl",
+        "c": "tbqyrvmwuwjphfvvyyrfznydokvl",
+        "d": "baiuvmwuwjphfoeiyrfznydokvl"
+      },
+      "answer": {
+        "option": "c",
+        "text": "tbqyrvmwuwjphfvvyyrfznydokvl"
+      }
+    },
+    {
+      "id": 118,
+      "question": "On Encrypting “cryptography” using Playfair Cipher System using the keyword “LUCKY” we get cipher text",
+      "options": {
+        "a": "nlazeiibljji",
+        "b": "nlazeiibljii",
+        "c": "olaaeiibljki",
+        "d": "mlaaeiibljki"
+      },
+      "answer": {
+        "option": "a",
+        "text": "nlazeiibljji"
+      }
+    },
+    {
+      "id": 119,
+      "question": "Which of the following slows the cryptographic algorithm – 1) Increase in Number of rounds 2) Decrease in Block size 3) Decrease in Key Size 4) Increase in Sub key Generation",
+      "options": {
+        "a": "1 and 3",
+        "b": "2 and 3",
+        "c": "3 and 4",
+        "d": "2 and 4"
+      },
+      "answer": {
+        "option": "d",
+        "text": "2 and 4"
+      }
+    },
+    {
+      "id": 120,
+      "question": "DES follows",
+      "options": {
+        "a": "Hash Algorithm",
+        "b": "Caesars Cipher",
+        "c": "Feistel Cipher Structure",
+        "d": "SP Networks"
+      },
+      "answer": {
+        "option": "c",
+        "text": "Feistel Cipher Structure"
+      }
+    },
+    {
+      "id": 121,
+      "question": "The DES Algorithm Cipher System consists of ____________rounds (iterations) each with a round key",
+      "options": {
+        "a": "12",
+        "b": "18",
+        "c": "9",
+        "d": "16"
+      },
+      "answer": {
+        "option": "d",
+        "text": "16"
+      }
+    },
+    {
+      "id": 122,
+      "question": "The DES algorithm has a key length of",
+      "options": {
+        "a": "128 Bits",
+        "b": "32 Bits",
+        "c": "64 Bits",
+        "d": "16 Bits"
+      },
+      "answer": {
+        "option": "c",
+        "text": "64 Bits"
+      }
+    },
+    {
+      "id": 123,
+      "question": "In the DES algorithm the round key is __________ bit and the Round Input is ____________bits.",
+      "options": {
+        "a": "48, 32",
+        "b": "64,32",
+        "c": "56, 24",
+        "d": "32, 32"
+      },
+      "answer": {
+        "option": "a",
+        "text": "48, 32"
+      }
+    },
+    {
+      "id": 124,
+      "question": "The Initial Permutation table/matrix is of size",
+      "options": {
+        "a": "16×8",
+        "b": "12×8",
+        "c": "8×8",
+        "d": "4×8"
+      },
+      "answer": {
+        "option": "c",
+        "text": "8×8"
+      }
+    },
+    {
+      "id": 125,
+      "question": "The number of unique substitution boxes in DES after the 48 bit XOR operation are",
+      "options": {
+        "a": "8",
+        "b": "4",
+        "c": "6",
+        "d": "12"
+      },
+      "answer": {
+        "option": "a",
+        "text": "8"
+      }
+    },
+    {
+      "id": 126,
+      "question": "Calculate the GCD of 1160718174 and 316258250 using Euclidean algorithm.",
+      "options": {
+        "a": "882",
+        "b": "770",
+        "c": "1078",
+        "d": "1225"
+      },
+      "answer": {
+        "option": "c",
+        "text": "1078"
+      }
+    },
+    {
+      "id": 127,
+      "question": "Calculate the GCD of 102947526 and 239821932 using Euclidean algorithm.",
+      "options": {
+        "a": "11",
+        "b": "12",
+        "c": "8",
+        "d": "6"
+      },
+      "answer": {
+        "option": "d",
+        "text": "6"
+      }
+    },
+    {
+      "id": 128,
+      "question": "Calculate the GCD of 8376238 and 1921023 using Euclidean algorithm.",
+      "options": {
+        "a": "13",
+        "b": "12",
+        "c": "17",
+        "d": "7"
+      },
+      "answer": {
+        "option": "a",
+        "text": "13"
+      }
+    },
+    {
+      "id": 129,
+      "question": "What is 11 mod 7 and -11 mod 7?",
+      "options": {
+        "a": "4 and 5",
+        "b": "4 and 4",
+        "c": "5 and 3",
+        "d": "4 and -4"
+      },
+      "answer": {
+        "option": "c",
+        "text": "5 and 3"
+      }
+    },
+    {
+      "id": 130,
+      "question": "Which of the following is a valid property for concurrency?",
+      "options": {
+        "a": "a = b (mod n) if n|(a-b)",
+        "b": "a = b (mod n) implies b = a (mod n)",
+        "c": "a = b (mod n) and b = c (mod n) implies a = c (mod n)",
+        "d": "All of the mentioned"
+      },
+      "answer": {
+        "option": "d",
+        "text": "All of the mentioned"
+      }
+    },
+    {
+      "id": 131,
+      "question": "117 mod 13 =",
+      "options": {
+        "a": "3",
+        "b": "7",
+        "c": "5",
+        "d": "15"
+      },
+      "answer": {
+        "option": null,
+        "text": "0"
+      },
+      "note": "The correct result, 0, is not among the listed options. The source identifies this as a likely misprint."
+    },
+    {
+      "id": 132,
+      "question": "The multiplicative Inverse of 1234 mod 4321 is",
+      "options": {
+        "a": "3239",
+        "b": "3213",
+        "c": "3242",
+        "d": "Does not exist"
+      },
+      "answer": {
+        "option": "a",
+        "text": "3239"
+      }
+    },
+    {
+      "id": 133,
+      "question": "The multiplicative Inverse of 24140 mod 40902 is",
+      "options": {
+        "a": "2355",
+        "b": "5343",
+        "c": "3534",
+        "d": "Does not exist"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Does not exist"
+      }
+    },
+    {
+      "id": 134,
+      "question": "1. AES uses a ____________ bit block size and a key size of __________ bits.",
+      "options": {
+        "a": "128; 128 or 256",
+        "b": "64; 128 or 192",
+        "c": "256; 128, 192, or 256",
+        "d": "128; 128, 192, or 256"
+      },
+      "answer": {
+        "option": "d",
+        "text": "128; 128, 192, or 256"
+      }
+    },
+    {
+      "id": 135,
+      "question": "Which one of the following is not a cryptographic algorithm- JUPITER, Blowfish, RC6, Rijndael and Serpent?",
+      "options": {
+        "a": "JUPITER",
+        "b": "Blowfish",
+        "c": "Serpent",
+        "d": "Rijndael"
+      },
+      "answer": {
+        "option": "a",
+        "text": "JUPITER"
+      }
+    },
+    {
+      "id": 136,
+      "question": "Which algorithm among – MARS, Blowfish, RC6, Rijndael and Serpent – was chosen as the AES algorithm?",
+      "options": {
+        "a": "MARS",
+        "b": "Blowfish",
+        "c": "RC6",
+        "d": "Rijndael"
+      },
+      "answer": {
+        "option": "d",
+        "text": "Rijndael"
+      }
+    },
+    {
+      "id": 137,
+      "question": "How many rounds does the AES-192 perform?",
+      "options": {
+        "a": "10",
+        "b": "12",
+        "c": "14",
+        "d": "16"
+      },
+      "answer": {
+        "option": "b",
+        "text": "12"
+      }
+    },
+    {
+      "id": 138,
+      "question": "How many rounds does the AES-256 perform?",
+      "options": {
+        "a": "10",
+        "b": "12",
+        "c": "14",
+        "d": "16"
+      },
+      "answer": {
+        "option": "c",
+        "text": "14"
+      }
+    },
+    {
+      "id": 139,
+      "question": "What is the expanded key size of AES-192?",
+      "options": {
+        "a": "44 words",
+        "b": "60 words",
+        "c": "52 words",
+        "d": "36 words"
+      },
+      "answer": {
+        "option": "c",
+        "text": "52 words"
+      }
+    },
+    {
+      "id": 140,
+      "question": "The 4×4 byte matrices in the AES algorithm are called",
+      "options": {
+        "a": "States",
+        "b": "Words",
+        "c": "Transitions",
+        "d": "Permutations"
+      },
+      "answer": {
+        "option": "a",
+        "text": "States"
+      }
+    },
+    {
+      "id": 141,
+      "question": "How many modes of operation are there in in DES and AES?",
+      "options": {
+        "a": "4",
+        "b": "3",
+        "c": "2",
+        "d": "5"
+      },
+      "answer": {
+        "option": "d",
+        "text": "5"
+      }
+    },
+    {
+      "id": 142,
+      "question": "Find the solution of x2≡ 3 mod 11",
+      "options": {
+        "a": "x ≡ -9 mod 11 and x≡ 9 mod 11",
+        "b": "x ≡ 9 mod 11",
+        "c": "No Solution",
+        "d": "x ≡ 5 mod 11 and x ≡ 6 mod 11"
+      },
+      "answer": {
+        "option": "d",
+        "text": "x ≡ 5 mod 11 and x ≡ 6 mod 11"
+      }
+    },
+    {
+      "id": 143,
+      "question": "Find the solution of x2≡ 2 mod 11",
+      "options": {
+        "a": "No Solution",
+        "b": "x ≡ 9 mod 11",
+        "c": "x ≡ 4 mod 11",
+        "d": "x ≡ 4 mod 11 and x ≡ 7 mod 11"
+      },
+      "answer": {
+        "option": "a",
+        "text": "No Solution"
+      }
+    },
+    {
+      "id": 144,
+      "question": "Find the solution of x2≡ 16 mod 23",
+      "options": {
+        "a": "x = 6 and 17",
+        "b": "x = 4 and 19",
+        "c": "x = 11 and 12",
+        "d": "x = 7 and 16"
+      },
+      "answer": {
+        "option": "b",
+        "text": "x = 4 and 19"
+      }
+    },
+    {
+      "id": 145,
+      "question": "How many computation rounds does the simplified AES consists of?",
+      "options": {
+        "a": "5",
+        "b": "2",
+        "c": "8",
+        "d": "10"
+      },
+      "answer": {
+        "option": "b",
+        "text": "2"
+      }
+    },
+    {
+      "id": 146,
+      "question": "When a hash function is used to provide message authentication, the hash function value is referred to as",
+      "options": {
+        "a": "Message Field",
+        "b": "Message Digest",
+        "c": "Message Score",
+        "d": "Message Leap"
+      },
+      "answer": {
+        "option": "b",
+        "text": "Message Digest"
+      }
+    },
+    {
+      "id": 147,
+      "question": "What is a one-way password file?",
+      "options": {
+        "a": "A scheme in which the password is jumbled and stored",
+        "b": "A scheme in which the password is XOR with a key and stored",
+        "c": "A scheme in which the hash of the password is stored",
+        "d": "A scheme in which the password is passed through a PRF, which is then stored"
+      },
+      "answer": {
+        "option": "c",
+        "text": "A scheme in which the hash of the password is stored"
+      }
+    }
+  ]
+}
