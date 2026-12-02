@@ -105,7 +105,6 @@ const EMBEDDED_FALLBACK_QUESTIONS = [
 
 const STORAGE_KEYS = {
   theme: "mcq_quiz_theme",
-  customBank: "mcq_quiz_custom_bank",
   missed: "mcq_quiz_missed_questions",
   bestScore: "mcq_quiz_best_score"
 };
@@ -333,6 +332,7 @@ if (typeof document !== "undefined") {
     bank: [],
     bankSourceLabel: "mcq.json",
     parserNotice: "",
+    selectedCount: "all",
     session: null, // Active quiz state
     timerHandle: null,
     reviewFilter: "all"
@@ -343,7 +343,7 @@ if (typeof document !== "undefined") {
     quizView: document.getElementById("quiz-view"),
     resultsView: document.getElementById("results-view"),
 
-    bankStatusPill: document.getElementById("bank-status-pill"),
+    bankStatusText: document.getElementById("bank-status-text"),
     bankSummaryText: document.getElementById("bank-summary-text"),
     totalBankCount: document.getElementById("total-bank-count"),
     missedBankCount: document.getElementById("missed-bank-count"),
@@ -351,7 +351,7 @@ if (typeof document !== "undefined") {
     parserNotice: document.getElementById("parser-notice"),
 
     modeOptions: document.querySelectorAll(".mode-option"),
-    questionCountSelect: document.getElementById("question-count-select"),
+    countPills: document.querySelectorAll("#question-count-pills .pill-choice"),
     timerSelect: document.getElementById("timer-select"),
     shuffleQuestionsToggle: document.getElementById("shuffle-questions-toggle"),
     shuffleOptionsToggle: document.getElementById("shuffle-options-toggle"),
@@ -361,6 +361,7 @@ if (typeof document !== "undefined") {
 
     quizProgressLabel: document.getElementById("quiz-progress-label"),
     quizModeBadge: document.getElementById("quiz-mode-badge"),
+    questionStepTag: document.getElementById("question-step-tag"),
     quizIdBadge: document.getElementById("quiz-id-badge"),
     quizProgressBar: document.getElementById("quiz-progress-bar"),
     liveScoreBox: document.getElementById("live-score-box"),
@@ -368,6 +369,7 @@ if (typeof document !== "undefined") {
     timerBox: document.getElementById("timer-box"),
     timerValue: document.getElementById("timer-value"),
     flagQuestionBtn: document.getElementById("flag-question-btn"),
+    flagBtnLabel: document.getElementById("flag-btn-label"),
     exitQuizBtn: document.getElementById("exit-quiz-btn"),
 
     questionText: document.getElementById("question-text"),
@@ -377,6 +379,8 @@ if (typeof document !== "undefined") {
     nextQuestionBtn: document.getElementById("next-question-btn"),
     finishQuizBtn: document.getElementById("finish-quiz-btn"),
     answeredCountLabel: document.getElementById("answered-count-label"),
+    toggleNavBtn: document.getElementById("toggle-nav-btn"),
+    navigatorBody: document.getElementById("navigator-body"),
     questionGrid: document.getElementById("question-grid"),
 
     scoreRingProgress: document.getElementById("score-ring-progress"),
@@ -394,18 +398,8 @@ if (typeof document !== "undefined") {
     reviewList: document.getElementById("review-list"),
 
     themeToggleBtn: document.getElementById("theme-toggle-btn"),
-    themeIcon: document.getElementById("theme-icon"),
-
-    openImportBtn: document.getElementById("open-import-btn"),
-    importModal: document.getElementById("import-modal"),
-    closeImportBtn: document.getElementById("close-import-btn"),
-    dropZone: document.getElementById("drop-zone"),
-    jsonFileInput: document.getElementById("json-file-input"),
-    browseFileBtn: document.getElementById("browse-file-btn"),
-    jsonPasteArea: document.getElementById("json-paste-area"),
-    applyPasteBtn: document.getElementById("apply-paste-btn"),
-    resetDefaultBankBtn: document.getElementById("reset-default-bank-btn"),
-    importErrorMsg: document.getElementById("import-error-msg")
+    themeIconSun: document.getElementById("theme-icon-sun"),
+    themeIconMoon: document.getElementById("theme-icon-moon")
   };
 
   /* ---- Storage Helpers ---- */
@@ -424,7 +418,12 @@ if (typeof document !== "undefined") {
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    els.themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    els.themeIconSun.classList.toggle("hidden", theme !== "dark");
+    els.themeIconMoon.classList.toggle("hidden", theme === "dark");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#080c14" : "#f3f6fb");
+    }
     localStorage.setItem(STORAGE_KEYS.theme, theme);
   }
 
@@ -432,6 +431,7 @@ if (typeof document !== "undefined") {
     els.setupView.classList.toggle("active", viewName === "setup");
     els.quizView.classList.toggle("active", viewName === "quiz");
     els.resultsView.classList.toggle("active", viewName === "results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   /* ---- Bank Loading ---- */
@@ -448,7 +448,7 @@ if (typeof document !== "undefined") {
     const missedInBank = state.bank.filter((q) => missedSet.has(questionSignature(q)));
     const best = localStorage.getItem(STORAGE_KEYS.bestScore);
 
-    els.bankStatusPill.textContent = `${count} Questions • ${state.bankSourceLabel}`;
+    els.bankStatusText.textContent = `${count} Questions • ${state.bankSourceLabel}`;
     els.totalBankCount.textContent = String(count);
     els.missedBankCount.textContent = String(missedInBank.length);
     els.bestScoreStat.textContent = best ? `${best}%` : "—";
@@ -457,9 +457,9 @@ if (typeof document !== "undefined") {
       const ids = state.bank.map((q) => q.id);
       const allNumeric = ids.every((id) => typeof id === "number");
       const rangeInfo = allNumeric ? ` (IDs #${Math.min(...ids)}–#${Math.max(...ids)})` : "";
-      els.bankSummaryText.textContent = `Loaded ${count} questions from ${state.bankSourceLabel}${rangeInfo}. Choose a mode below to begin.`;
+      els.bankSummaryText.textContent = `${count} questions loaded from ${state.bankSourceLabel}${rangeInfo}. Pick your mode and start practicing.`;
     } else {
-      els.bankSummaryText.textContent = "No questions loaded yet. Use 'Load JSON' to import your questions.";
+      els.bankSummaryText.textContent = "Could not load questions from mcq.json.";
     }
 
     if (state.parserNotice) {
@@ -475,24 +475,7 @@ if (typeof document !== "undefined") {
   }
 
   async function loadWorkspaceMcqJson() {
-    // Check if user previously saved a custom bank
-    const savedCustom = localStorage.getItem(STORAGE_KEYS.customBank);
-    if (savedCustom) {
-      try {
-        const parsed = JSON.parse(savedCustom);
-        if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
-          setQuestionBank(
-            parsed.questions,
-            parsed.sourceLabel || "Custom JSON",
-            "Using your imported question bank. Click 'Load JSON' → 'Reset to Workspace mcq.json' to restore the default file."
-          );
-          return;
-        }
-      } catch {
-        localStorage.removeItem(STORAGE_KEYS.customBank);
-      }
-    }
-
+    localStorage.removeItem("mcq_quiz_custom_bank");
     await fetchDefaultMcqJson();
   }
 
@@ -500,14 +483,9 @@ if (typeof document !== "undefined") {
     if (result.recoveredFromFragment) {
       return `Note: ${sourceLabel} contains partial JSON fragments — recovered ${result.questions.length} complete questions (${result.skippedCount} incomplete fragment(s) skipped).`;
     }
-    const ungradable = result.questions.filter((q) => q.correctKey === null);
     if (result.skippedCount > 0) {
       const idsText = result.skippedIds?.length ? ` (${result.skippedIds.join(", ")})` : "";
       return `Note: Loaded ${result.questions.length} questions from ${sourceLabel}. Skipped ${result.skippedCount} invalid item(s)${idsText}.`;
-    }
-    if (ungradable.length > 0) {
-      const idsText = ungradable.map((q) => `#${q.id}`).join(", ");
-      return `All ${result.questions.length} questions loaded (${idsText} has no matching option in the source and will display its note instead of counting against your score).`;
     }
     return "";
   }
@@ -530,8 +508,8 @@ if (typeof document !== "undefined") {
       const fallback = EMBEDDED_FALLBACK_QUESTIONS.map((q, idx) => normalizeQuestion(q, idx)).filter(Boolean);
       const isFileProto = window.location.protocol === "file:";
       const notice = isFileProto
-        ? "Opened directly via file:// — loaded the built-in copy of mcq.json (11 questions). You can drag & drop any updated mcq.json file onto this window or click 'Load JSON' anytime."
-        : "Could not fetch ./mcq.json — loaded embedded sample questions instead. Click 'Load JSON' to import a file.";
+        ? "Opened directly via file:// — browsers block fetch('./mcq.json') over file://. Serve this folder over HTTP (or GitHub Pages) to load all 147 questions."
+        : "Could not fetch ./mcq.json — loaded embedded fallback questions instead.";
       setQuestionBank(fallback, "mcq.json (embedded)", notice);
     }
   }
@@ -576,7 +554,7 @@ if (typeof document !== "undefined") {
 
   function startQuiz(customPool = null) {
     const mode = document.querySelector('input[name="quiz-mode"]:checked').value;
-    const countChoice = customPool ? "all" : els.questionCountSelect.value;
+    const countChoice = customPool ? "all" : state.selectedCount;
     const shuffleQuestions = els.shuffleQuestionsToggle.checked;
     const shuffleOptions = els.shuffleOptionsToggle.checked;
     const perQuestionSec = els.timerSelect.value === "none" ? 0 : parseInt(els.timerSelect.value, 10);
@@ -598,6 +576,11 @@ if (typeof document !== "undefined") {
       totalTimerSec,
       remainingSeconds: totalTimerSec
     };
+
+    // Collapse question map by default on mobile for a cleaner view
+    els.navigatorBody.classList.add("collapsed-mobile");
+    els.toggleNavBtn.textContent = "Show";
+    els.toggleNavBtn.setAttribute("aria-expanded", "false");
 
     showView("quiz");
     startTimer();
@@ -653,6 +636,7 @@ if (typeof document !== "undefined") {
     els.quizProgressLabel.textContent = `Question ${idx + 1} of ${s.questions.length}`;
     els.quizModeBadge.textContent = isPractice ? "Practice Mode" : "Exam Mode";
     els.quizModeBadge.className = `badge ${isPractice ? "badge-green" : "badge-amber"}`;
+    els.questionStepTag.textContent = `Question ${idx + 1}`;
     els.quizIdBadge.textContent = `ID #${q.id}`;
 
     const answeredCount = s.answers.filter((a) => a !== null).length;
@@ -676,7 +660,7 @@ if (typeof document !== "undefined") {
     // Flag button
     const isFlagged = s.flagged[idx];
     els.flagQuestionBtn.classList.toggle("flagged-active", isFlagged);
-    els.flagQuestionBtn.textContent = isFlagged ? "⚑ Flagged" : "⚑ Flag";
+    els.flagBtnLabel.textContent = isFlagged ? "Flagged" : "Flag";
 
     // Question & Options
     els.questionText.textContent = q.question;
@@ -782,6 +766,9 @@ if (typeof document !== "undefined") {
       btn.addEventListener("click", () => {
         s.currentIndex = idx;
         renderQuizQuestion();
+        if (window.innerWidth <= 860) {
+          els.quizView.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
 
       els.questionGrid.appendChild(btn);
@@ -814,6 +801,9 @@ if (typeof document !== "undefined") {
     if (nextIdx >= 0 && nextIdx < s.questions.length) {
       s.currentIndex = nextIdx;
       renderQuizQuestion();
+      if (window.innerWidth <= 860) {
+        els.quizView.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
   }
 
@@ -880,8 +870,23 @@ if (typeof document !== "undefined") {
     els.retryWrongBtn.classList.toggle("hidden", wrongCount === 0);
 
     state.reviewFilter = "all";
+    const flaggedTotal = s.flagged.filter(Boolean).length;
+    const filterCounts = {
+      all: s.questions.length,
+      wrong: wrong + skipped,
+      correct,
+      flagged: flaggedTotal
+    };
+    const filterLabels = {
+      all: "All",
+      wrong: "Incorrect",
+      correct: "Correct",
+      flagged: "Flagged"
+    };
     els.filterTabs.forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.filter === "all");
+      const f = tab.dataset.filter;
+      tab.textContent = `${filterLabels[f]} (${filterCounts[f]})`;
+      tab.classList.toggle("active", f === "all");
     });
 
     showView("results");
@@ -1001,46 +1006,6 @@ if (typeof document !== "undefined") {
       .replace(/"/g, "&quot;");
   }
 
-  /* ---- JSON Import Modal & Drag-and-Drop ---- */
-  function openImportModal() {
-    els.importErrorMsg.classList.add("hidden");
-    els.importModal.classList.remove("hidden");
-  }
-
-  function closeImportModal() {
-    els.importModal.classList.add("hidden");
-  }
-
-  function importRawJsonText(rawText, sourceLabel) {
-    const result = parseMcqData(rawText);
-    if (result.questions.length === 0) {
-      els.importErrorMsg.textContent =
-        "Could not find any valid MCQ questions in that JSON. Ensure each item has 'question', 'options', and 'answer'.";
-      els.importErrorMsg.classList.remove("hidden");
-      return false;
-    }
-
-    const label = result.title ? `${result.title} (${sourceLabel})` : sourceLabel;
-    localStorage.setItem(
-      STORAGE_KEYS.customBank,
-      JSON.stringify({ sourceLabel: label, questions: result.questions })
-    );
-
-    setQuestionBank(result.questions, label, buildLoadNotice(result, label));
-    closeImportModal();
-    showView("setup");
-    return true;
-  }
-
-  function handleFileImport(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      importRawJsonText(String(reader.result || ""), file.name);
-    };
-    reader.readAsText(file);
-  }
-
   /* ---- Event Bindings ---- */
   function bindEvents() {
     // Theme
@@ -1058,6 +1023,22 @@ if (typeof document !== "undefined") {
         card.classList.add("selected");
         card.querySelector("input").checked = true;
       });
+    });
+
+    // Question count segmented pills
+    els.countPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        els.countPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.selectedCount = pill.dataset.count;
+      });
+    });
+
+    // Mobile Question Map toggle
+    els.toggleNavBtn.addEventListener("click", () => {
+      const collapsed = els.navigatorBody.classList.toggle("collapsed-mobile");
+      els.toggleNavBtn.textContent = collapsed ? "Show" : "Hide";
+      els.toggleNavBtn.setAttribute("aria-expanded", String(!collapsed));
     });
 
     // Setup actions
@@ -1105,63 +1086,8 @@ if (typeof document !== "undefined") {
       });
     });
 
-    // Import modal
-    els.openImportBtn.addEventListener("click", openImportModal);
-    els.closeImportBtn.addEventListener("click", closeImportModal);
-    els.importModal.addEventListener("click", (e) => {
-      if (e.target === els.importModal) closeImportModal();
-    });
-
-    els.browseFileBtn.addEventListener("click", () => els.jsonFileInput.click());
-    els.jsonFileInput.addEventListener("change", (e) => {
-      if (e.target.files[0]) handleFileImport(e.target.files[0]);
-      e.target.value = "";
-    });
-
-    els.applyPasteBtn.addEventListener("click", () => {
-      importRawJsonText(els.jsonPasteArea.value, "Pasted JSON");
-    });
-
-    els.resetDefaultBankBtn.addEventListener("click", async () => {
-      localStorage.removeItem(STORAGE_KEYS.customBank);
-      await fetchDefaultMcqJson();
-      closeImportModal();
-      showView("setup");
-    });
-
-    // Drag & Drop inside modal and globally on window
-    ["dragenter", "dragover"].forEach((evt) => {
-      els.dropZone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        els.dropZone.classList.add("dragover");
-      });
-    });
-    ["dragleave", "drop"].forEach((evt) => {
-      els.dropZone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        els.dropZone.classList.remove("dragover");
-      });
-    });
-    els.dropZone.addEventListener("drop", (e) => {
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleFileImport(file);
-    });
-
-    window.addEventListener("dragover", (e) => e.preventDefault());
-    window.addEventListener("drop", (e) => {
-      e.preventDefault();
-      const file = e.dataTransfer?.files?.[0];
-      if (file && !els.quizView.classList.contains("active")) {
-        handleFileImport(file);
-      }
-    });
-
     // Keyboard shortcuts during quiz
     document.addEventListener("keydown", (e) => {
-      if (!els.importModal.classList.contains("hidden")) {
-        if (e.key === "Escape") closeImportModal();
-        return;
-      }
       if (!els.quizView.classList.contains("active") || !state.session) return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
 

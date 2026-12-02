@@ -2,31 +2,44 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCQ Quiz Studio — Practice & Exam Mode</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>Cryptography MCQ Studio — Practice & Exam Mode</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- Top Navigation Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">Q</div>
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
         <div>
           <h1 class="brand-title">MCQ Quiz Studio</h1>
-          <p class="brand-subtitle">Interactive Question Practice</p>
+          <p class="brand-subtitle">Interactive Cryptography Practice</p>
         </div>
       </div>
 
       <div class="topbar-actions">
         <span id="bank-status-pill" class="status-pill" title="Current question bank">
-          Loading questions...
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="bank-status-text">Loading questions...</span>
         </span>
-        <button id="open-import-btn" class="btn btn-secondary btn-sm" type="button">
-          Load JSON
-        </button>
-        <button id="theme-toggle-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
-          <span id="theme-icon">☀️</span>
+        <button id="theme-toggle-btn" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" class="theme-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="theme-icon-moon" class="theme-svg hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
         </button>
       </div>
     </header>
@@ -37,11 +50,11 @@
       <section id="setup-view" class="view active" aria-labelledby="setup-heading">
         <div class="hero-card card">
           <div class="hero-header">
-            <div>
-              <span class="badge badge-accent">Question Bank Ready</span>
+            <div class="hero-copy">
+              <span class="badge badge-accent">Ready to Practice</span>
               <h2 id="setup-heading">Configure Your Practice Session</h2>
               <p id="bank-summary-text" class="muted">
-                Preparing questions from your workspace...
+                Preparing questions from your bank...
               </p>
             </div>
             <div class="stat-chips">
@@ -49,11 +62,11 @@
                 <span class="mini-stat-value" id="total-bank-count">0</span>
                 <span class="mini-stat-label">Questions</span>
               </div>
-              <div class="mini-stat">
+              <div class="mini-stat stat-warn">
                 <span class="mini-stat-value" id="missed-bank-count">0</span>
                 <span class="mini-stat-label">Missed</span>
               </div>
-              <div class="mini-stat">
+              <div class="mini-stat stat-good">
                 <span class="mini-stat-value" id="best-score-stat">—</span>
                 <span class="mini-stat-label">Best Score</span>
               </div>
@@ -66,30 +79,35 @@
         <div class="setup-grid">
           <!-- Mode Selection -->
           <div class="card">
-            <h3 class="card-title">1. Choose Quiz Mode</h3>
+            <div class="card-head-row">
+              <span class="step-num">1</span>
+              <h3 class="card-title">Choose Quiz Mode</h3>
+            </div>
             <div class="mode-cards" role="radiogroup" aria-label="Quiz Mode">
               <label class="mode-option selected" data-mode="practice">
                 <input type="radio" name="quiz-mode" value="practice" checked />
+                <span class="mode-radio-dot" aria-hidden="true"></span>
                 <div class="mode-content">
                   <div class="mode-title-row">
                     <span class="mode-name">Practice Mode</span>
                     <span class="badge badge-green">Instant Feedback</span>
                   </div>
                   <p class="mode-desc">
-                    See whether your answer is right or wrong immediately after clicking, with the correct option highlighted.
+                    Check your answer immediately after every click with live score tracking and explanations.
                   </p>
                 </div>
               </label>
 
               <label class="mode-option" data-mode="exam">
                 <input type="radio" name="quiz-mode" value="exam" />
+                <span class="mode-radio-dot" aria-hidden="true"></span>
                 <div class="mode-content">
                   <div class="mode-title-row">
                     <span class="mode-name">Exam Mode</span>
                     <span class="badge badge-amber">Test Simulation</span>
                   </div>
                   <p class="mode-desc">
-                    Answer all questions before seeing results. Navigate freely, flag questions for review, and submit at the end.
+                    Simulate a real test. Flag questions, jump freely between items, and view full results at the end.
                   </p>
                 </div>
               </label>
@@ -98,22 +116,24 @@
 
           <!-- Session Options -->
           <div class="card">
-            <h3 class="card-title">2. Session Settings</h3>
+            <div class="card-head-row">
+              <span class="step-num">2</span>
+              <h3 class="card-title">Session Settings</h3>
+            </div>
             <div class="settings-form">
               <div class="form-row">
-                <label for="question-count-select">Number of Questions</label>
-                <select id="question-count-select" class="input">
-                  <option value="all">All Available</option>
-                  <option value="10">10 Questions</option>
-                  <option value="20">20 Questions</option>
-                  <option value="30">30 Questions</option>
-                  <option value="50">50 Questions</option>
-                  <option value="100">100 Questions</option>
-                </select>
+                <span class="form-label">Number of Questions</span>
+                <div id="question-count-pills" class="pill-group" role="group" aria-label="Number of Questions">
+                  <button type="button" class="pill-choice" data-count="10">10</button>
+                  <button type="button" class="pill-choice" data-count="20">20</button>
+                  <button type="button" class="pill-choice" data-count="30">30</button>
+                  <button type="button" class="pill-choice" data-count="50">50</button>
+                  <button type="button" class="pill-choice active" data-count="all">All</button>
+                </div>
               </div>
 
               <div class="form-row">
-                <label for="timer-select">Timer</label>
+                <label class="form-label" for="timer-select">Timer Pace</label>
                 <select id="timer-select" class="input">
                   <option value="none">No Timer (Untimed)</option>
                   <option value="30">30 sec / question</option>
@@ -125,11 +145,17 @@
               <div class="toggle-list">
                 <label class="toggle-item">
                   <span>Shuffle question order</span>
-                  <input type="checkbox" id="shuffle-questions-toggle" />
+                  <span class="switch">
+                    <input type="checkbox" id="shuffle-questions-toggle" />
+                    <span class="switch-slider"></span>
+                  </span>
                 </label>
                 <label class="toggle-item">
                   <span>Shuffle answer options</span>
-                  <input type="checkbox" id="shuffle-options-toggle" />
+                  <span class="switch">
+                    <input type="checkbox" id="shuffle-options-toggle" />
+                    <span class="switch-slider"></span>
+                  </span>
                 </label>
               </div>
             </div>
@@ -138,7 +164,7 @@
 
         <div class="setup-footer card">
           <div class="shortcut-hints">
-            <span>Shortcuts:</span>
+            <span>Keyboard:</span>
             <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> Answer
             <span class="dot">•</span>
             <kbd>←</kbd> <kbd>→</kbd> Navigate
@@ -151,6 +177,9 @@
             </button>
             <button id="start-quiz-btn" class="btn btn-primary btn-lg" type="button">
               Start Quiz
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
             </button>
           </div>
         </div>
@@ -163,7 +192,6 @@
             <div class="progress-text-row">
               <span id="quiz-progress-label" class="progress-label">Question 1 of 10</span>
               <span id="quiz-mode-badge" class="badge badge-accent">Practice Mode</span>
-              <span id="quiz-id-badge" class="badge badge-muted">ID #134</span>
             </div>
             <div class="progress-track" aria-hidden="true">
               <div id="quiz-progress-bar" class="progress-fill"></div>
@@ -180,7 +208,11 @@
               <span id="timer-value" class="live-chip-value">00:00</span>
             </div>
             <button id="flag-question-btn" class="btn btn-ghost btn-sm" type="button" title="Flag question for review (F)">
-              ⚑ Flag
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+              <span id="flag-btn-label">Flag</span>
             </button>
             <button id="exit-quiz-btn" class="btn btn-ghost btn-sm" type="button">
               Exit
@@ -191,6 +223,11 @@
         <div class="quiz-layout">
           <!-- Question Card -->
           <div class="card question-card">
+            <div class="question-eyebrow">
+              <span id="question-step-tag" class="question-step-tag">Question 1</span>
+              <span id="quiz-id-badge" class="badge badge-muted">ID #1</span>
+            </div>
+
             <div id="question-text" class="question-text"></div>
 
             <div id="options-list" class="options-list" role="group" aria-label="Answer options">
@@ -217,14 +254,23 @@
           <!-- Question Navigator Sidebar -->
           <aside class="card navigator-card" aria-label="Question navigator">
             <div class="navigator-header">
-              <h3>Questions</h3>
-              <span id="answered-count-label" class="muted-sm">0 answered</span>
+              <div>
+                <h3>Question Map</h3>
+                <span id="answered-count-label" class="muted-sm">0 / 0 answered</span>
+              </div>
+              <button id="toggle-nav-btn" class="btn btn-ghost btn-sm mobile-only-btn" type="button" aria-expanded="false">
+                Show
+              </button>
             </div>
-            <div id="question-grid" class="question-grid"></div>
-            <div class="navigator-legend">
-              <span><i class="legend-dot current"></i> Current</span>
-              <span><i class="legend-dot answered"></i> Answered</span>
-              <span><i class="legend-dot flagged"></i> Flagged</span>
+            <div id="navigator-body" class="navigator-body">
+              <div id="question-grid" class="question-grid"></div>
+              <div class="navigator-legend">
+                <span><i class="legend-dot current"></i> Current</span>
+                <span><i class="legend-dot answered"></i> Answered</span>
+                <span><i class="legend-dot correct"></i> Right</span>
+                <span><i class="legend-dot wrong"></i> Wrong</span>
+                <span><i class="legend-dot flagged"></i> Flagged</span>
+              </div>
             </div>
           </aside>
         </div>
@@ -240,7 +286,7 @@
             </svg>
             <div class="score-ring-center">
               <span id="result-percent" class="result-percent">0%</span>
-              <span class="result-percent-sub">Score</span>
+              <span class="result-percent-sub">Accuracy</span>
             </div>
           </div>
 
@@ -249,11 +295,11 @@
             <p id="result-subtext" class="muted"></p>
 
             <div class="results-stats-grid">
-              <div class="result-stat">
+              <div class="result-stat result-stat-good">
                 <span class="result-stat-val text-green" id="stat-correct">0</span>
                 <span class="result-stat-lbl">Correct</span>
               </div>
-              <div class="result-stat">
+              <div class="result-stat result-stat-bad">
                 <span class="result-stat-val text-red" id="stat-wrong">0</span>
                 <span class="result-stat-lbl">Incorrect</span>
               </div>
@@ -289,36 +335,6 @@
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- Import JSON Modal -->
-  <div id="import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
-    <div class="modal card">
-      <div class="modal-header">
-        <h3 id="import-modal-title">Load Question Bank (JSON)</h3>
-        <button id="close-import-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
-      </div>
-
-      <p class="muted-sm">
-        Upload or drop any <code>.json</code> file, or paste your MCQ JSON below. Supports standard arrays, wrapped objects (<code>{"questions": [...]}</code>), and partial fragments.
-      </p>
-
-      <div id="drop-zone" class="drop-zone">
-        <input type="file" id="json-file-input" accept=".json,application/json,.txt" hidden />
-        <p><strong>Drag & drop</strong> your <code>mcq.json</code> file here, or</p>
-        <button id="browse-file-btn" class="btn btn-secondary btn-sm" type="button">Choose File</button>
-      </div>
-
-      <label for="json-paste-area" class="paste-label">Or paste JSON directly:</label>
-      <textarea id="json-paste-area" class="input textarea" rows="6" placeholder='[{"id": 1, "question": "...", "options": {"a": "...", "b": "...", "c": "...", "d": "..."}, "answer": {"option": "a", "text": "..."}}]'></textarea>
-
-      <div id="import-error-msg" class="feedback-banner wrong hidden"></div>
-
-      <div class="modal-footer">
-        <button id="reset-default-bank-btn" class="btn btn-ghost btn-sm" type="button">Reset to Workspace mcq.json</button>
-        <button id="apply-paste-btn" class="btn btn-primary" type="button">Load Pasted JSON</button>
-      </div>
-    </div>
   </div>
 
   <script src="app.js"></script>
